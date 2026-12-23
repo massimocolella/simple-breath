@@ -37,11 +37,12 @@ English and Italian and does not require location or network access.
 
 The idea for Simple Breath came while reading James Nestor's book *Breath*.
 
-### What's new in 1.7.0
+### What's new in 1.8.0
 
-- Added an explicit Save or Discard menu at the end of every session.
-- Added a subtle glow around the breathing circle.
-- Adapted the glow for full-color and eight-color displays.
+- Added support for Venu 4 (41 mm and 45 mm).
+- New AMOLED look: gradient circle, soft halo, larger text, smoother animation,
+  and a progress ring for timed sessions.
+- Screen taps no longer stop a running session by accident.
 
 ## Italiano
 
@@ -72,8 +73,9 @@ supporta italiano e inglese e non richiede posizione o accesso alla rete.
 
 L'idea di Simple Breath è nata leggendo il libro *Breath* di James Nestor.
 
-### Novità nella versione 1.7.0
+### Novità nella versione 1.8.0
 
-- Menu esplicito Salva o Scarta al termine di ogni sessione.
-- Delicato effetto glow intorno al cerchio della respirazione.
-- Glow adattato ai display a colori completi e a otto colori.
+- Supporto per Venu 4 (41 mm e 45 mm).
+- Nuova grafica AMOLED: cerchio sfumato, alone morbido, testi più grandi,
+  animazione più fluida e anello di avanzamento per le sessioni a tempo.
+- Un tocco accidentale sullo schermo non interrompe più la sessione.

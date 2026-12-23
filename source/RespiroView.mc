@@ -10,6 +10,7 @@ using Toybox.WatchUi as Ui;
 
 class RespiroView extends Ui.View {
     private const FRAME_INTERVAL_MS = 100;
+    private const AMOLED_FRAME_INTERVAL_MS = 50;
     private const BACKLIGHT_REFRESH_MS = 5000;
     private const DEFAULT_PHASE_MS = 5500;
     private const EXHALE_BRIGHTNESS_PERCENT = 55;
@@ -35,6 +36,15 @@ class RespiroView extends Ui.View {
     private const GLOW_MIDDLE_BRIGHTNESS_PERCENT = 38;
     private const GLOW_INNER_BRIGHTNESS_PERCENT = 62;
 
+    // Every supported watch with a display at least this wide is AMOLED.
+    private const AMOLED_MIN_WIDTH = 360;
+    private const AMOLED_MIN_RADIUS_REFERENCE = 34;
+    private const AMOLED_MAX_RADIUS_REFERENCE = 76;
+    private const AMOLED_HALO_REFERENCE = 24;
+    private const AMOLED_HALO_STEPS = 10;
+    private const AMOLED_BODY_STEPS = 8;
+    private const AMOLED_RING_RADIUS_REFERENCE = 116;
+
     private var _frameTimer;
     private var _recordingSession;
     private var _recordingStarted = false;
@@ -43,7 +53,7 @@ class RespiroView extends Ui.View {
     private var _lastPhaseIsInhaling = true;
     private var _startedAtMs = 0;
     private var _lastBacklightAtMs = 0;
-    private var _backlightAvailable = true;
+    private var _isAmoled = false;
     private var _inhaleMs = DEFAULT_PHASE_MS;
     private var _exhaleMs = DEFAULT_PHASE_MS;
     private var _sessionDurationMs = 0;
@@ -66,6 +76,10 @@ class RespiroView extends Ui.View {
         _frameTimer = new Timer.Timer();
         loadLocalizedText();
         reloadSettings();
+    }
+
+    function onLayout(dc) {
+        _isAmoled = dc.getWidth() >= AMOLED_MIN_WIDTH;
     }
 
     function onShow() {
@@ -164,11 +178,14 @@ class RespiroView extends Ui.View {
         startRecording();
         _startedAtMs = Sys.getTimer();
         _lastBacklightAtMs = _startedAtMs;
-        _backlightAvailable = true;
         _lastPhaseIsInhaling = true;
         _isRunning = true;
         requestBacklight();
-        _frameTimer.start(method(:onFrame), FRAME_INTERVAL_MS, true);
+        _frameTimer.start(
+            method(:onFrame),
+            _isAmoled ? AMOLED_FRAME_INTERVAL_MS : FRAME_INTERVAL_MS,
+            true
+        );
         Ui.requestUpdate();
     }
 
@@ -234,8 +251,8 @@ class RespiroView extends Ui.View {
 
             var sinceBacklightRefresh = now - _lastBacklightAtMs;
 
-            if (_backlightAvailable && (sinceBacklightRefresh < 0
-                    || sinceBacklightRefresh >= BACKLIGHT_REFRESH_MS)) {
+            if (sinceBacklightRefresh < 0
+                    || sinceBacklightRefresh >= BACKLIGHT_REFRESH_MS) {
                 requestBacklight();
                 _lastBacklightAtMs = now;
             }
@@ -249,6 +266,10 @@ class RespiroView extends Ui.View {
     function onUpdate(dc) {
         dc.setColor(Gfx.COLOR_BLACK, Gfx.COLOR_BLACK);
         dc.clear();
+
+        if (_isAmoled) {
+            dc.setAntiAlias(true);
+        }
 
         if (_isRunning) {
             drawBreathingState(dc);
@@ -264,17 +285,18 @@ class RespiroView extends Ui.View {
 
         drawCenteredText(
             dc,
-            scaleToDisplay(dc, 30),
+            // Lower on AMOLED: the wider hint must fit the round display.
+            scaleToDisplay(dc, _isAmoled ? 42 : 30),
             Gfx.FONT_XTINY,
             _menuHintText,
             Gfx.COLOR_LT_GRAY
         );
 
-        drawGlowingCircle(dc, centerX, centerY, readyRadius, _circleColor);
+        drawBreathingCircle(dc, centerX, centerY, readyRadius, _circleColor);
         drawCenteredText(
             dc,
             centerY,
-            Gfx.FONT_SMALL,
+            _isAmoled ? Gfx.FONT_TINY : Gfx.FONT_SMALL,
             _readyText,
             getContrastColor(_circleColor)
         );
@@ -326,8 +348,14 @@ class RespiroView extends Ui.View {
 
         var progress = phaseElapsed.toFloat() / phaseDuration.toFloat();
         var radiusProgress = isInhaling ? progress : (1.0 - progress);
-        var minRadius = scaleToDisplay(dc, MIN_RADIUS_REFERENCE);
-        var maxRadius = scaleToDisplay(dc, MAX_RADIUS_REFERENCE);
+        var minRadius = scaleToDisplay(
+            dc,
+            _isAmoled ? AMOLED_MIN_RADIUS_REFERENCE : MIN_RADIUS_REFERENCE
+        );
+        var maxRadius = scaleToDisplay(
+            dc,
+            _isAmoled ? AMOLED_MAX_RADIUS_REFERENCE : MAX_RADIUS_REFERENCE
+        );
         var radius = minRadius
             + ((maxRadius - minRadius) * radiusProgress).toNumber();
         var remainingMs = phaseDuration - phaseElapsed;
@@ -338,26 +366,102 @@ class RespiroView extends Ui.View {
         if (_sessionDurationMs > 0) {
             elapsedText += "/" + formatElapsed(_sessionDurationMs);
         }
-        var sessionStatus = phaseName + "  " + elapsedText;
         var phaseColor = getPhaseColor(isInhaling);
 
-        drawCenteredText(
-            dc,
-            scaleToDisplay(dc, 28),
-            Gfx.FONT_XTINY,
-            sessionStatus,
-            Gfx.COLOR_WHITE
-        );
+        if (isLowPowerDisplay()) {
+            drawLowPowerState(dc, radius, phaseName, phaseColor);
+            return;
+        }
 
-        drawGlowingCircle(dc, centerX, centerY, radius, phaseColor);
+        if (_isAmoled) {
+            drawSessionRing(dc, elapsed);
+        }
+
+        drawBreathingCircle(dc, centerX, centerY, radius, phaseColor);
         drawCenteredText(
             dc,
             centerY,
-            Gfx.FONT_SMALL,
+            _isAmoled ? Gfx.FONT_LARGE : Gfx.FONT_SMALL,
             formatRemaining(remainingMs),
             getContrastColor(phaseColor)
         );
 
+        if (_isAmoled) {
+            // The larger display has room to separate the two values.
+            drawCenteredText(
+                dc,
+                scaleToDisplay(dc, 27),
+                Gfx.FONT_TINY,
+                phaseName,
+                Gfx.COLOR_WHITE
+            );
+            drawCenteredText(
+                dc,
+                scaleToDisplay(dc, 215),
+                Gfx.FONT_XTINY,
+                elapsedText,
+                Gfx.COLOR_LT_GRAY
+            );
+        } else {
+            drawCenteredText(
+                dc,
+                scaleToDisplay(dc, 28),
+                Gfx.FONT_XTINY,
+                phaseName + "  " + elapsedText,
+                Gfx.COLOR_WHITE
+            );
+        }
+    }
+
+    private function isLowPowerDisplay() {
+        return _isAmoled && (Sys has :getDisplayMode)
+            && Sys.getDisplayMode() != Sys.DISPLAY_MODE_HIGH_POWER;
+    }
+
+    // Burn-in protection allows only a small lit area, so the dimmed display
+    // shows a thin outline instead of the solid circle.
+    private function drawLowPowerState(dc, radius, phaseName, color) {
+        dc.setColor(color, Gfx.COLOR_BLACK);
+        dc.setPenWidth(3);
+        dc.drawCircle(dc.getWidth() / 2, getCircleCenterY(dc), radius);
+        dc.setPenWidth(1);
+        drawCenteredText(
+            dc,
+            getCircleCenterY(dc),
+            Gfx.FONT_XTINY,
+            phaseName,
+            Gfx.COLOR_LT_GRAY
+        );
+    }
+
+    private function drawSessionRing(dc, elapsed) {
+        if (_sessionDurationMs <= 0) {
+            return;
+        }
+
+        var centerX = dc.getWidth() / 2;
+        var centerY = dc.getHeight() / 2;
+        var radius = scaleToDisplay(dc, AMOLED_RING_RADIUS_REFERENCE);
+        var degrees = 360.0 * elapsed / _sessionDurationMs;
+
+        dc.setPenWidth(scaleToDisplay(dc, 3));
+        dc.setColor(applyBrightness(_circleColor, 20), Gfx.COLOR_BLACK);
+        dc.drawCircle(centerX, centerY, radius);
+
+        // Equal start and end angles would draw a complete circle.
+        if (degrees >= 1.0) {
+            dc.setColor(_circleColor, Gfx.COLOR_BLACK);
+            dc.drawArc(
+                centerX,
+                centerY,
+                radius,
+                Gfx.ARC_CLOCKWISE,
+                90,
+                90 - degrees
+            );
+        }
+
+        dc.setPenWidth(1);
     }
 
     private function drawCenteredText(dc, y, font, text, color) {
@@ -372,6 +476,11 @@ class RespiroView extends Ui.View {
     }
 
     private function getCircleCenterY(dc) {
+        // The AMOLED running screen is symmetrical inside the session ring.
+        if (_isAmoled && _isRunning) {
+            return dc.getHeight() / 2;
+        }
+
         return dc.getHeight() / 2 + scaleToDisplay(dc, 8);
     }
 
@@ -388,9 +497,45 @@ class RespiroView extends Ui.View {
         // The Forerunner 55 palette has only eight colors, so dark gray can
         // collapse to the black background. Other supported displays retain
         // the subtler secondary text color used by the original 240px layout.
-        return dc.getWidth() <= 208 && dc.getHeight() <= 208
+        return _isAmoled || (dc.getWidth() <= 208 && dc.getHeight() <= 208)
             ? Gfx.COLOR_LT_GRAY
             : Gfx.COLOR_DK_GRAY;
+    }
+
+    private function drawBreathingCircle(dc, centerX, centerY, radius, color) {
+        if (_isAmoled) {
+            drawGradientCircle(dc, centerX, centerY, radius, color);
+        } else {
+            drawGlowingCircle(dc, centerX, centerY, radius, color);
+        }
+    }
+
+    // Soft halo fading into the black background, then a body that brightens
+    // towards its center. The halo uses thin rings, which cost far fewer pixels
+    // per frame than stacked discs.
+    private function drawGradientCircle(dc, centerX, centerY, radius, color) {
+        var haloWidth = scaleToDisplay(dc, AMOLED_HALO_REFERENCE);
+        var ringWidth = haloWidth.toFloat() / AMOLED_HALO_STEPS;
+
+        dc.setPenWidth(ringWidth.toNumber() + 2);
+        for (var i = AMOLED_HALO_STEPS; i > 0; i--) {
+            var fade = 1.0 - i.toFloat() / (AMOLED_HALO_STEPS + 1);
+            dc.setColor(
+                applyBrightness(color, (50 * fade * fade).toNumber()),
+                Gfx.COLOR_BLACK
+            );
+            dc.drawCircle(centerX, centerY, radius + ringWidth * (i - 0.5));
+        }
+        dc.setPenWidth(1);
+
+        for (var j = 0; j < AMOLED_BODY_STEPS; j++) {
+            var depth = j.toFloat() / (AMOLED_BODY_STEPS - 1);
+            dc.setColor(
+                applyBrightness(color, (72 + 28 * depth).toNumber()),
+                Gfx.COLOR_BLACK
+            );
+            dc.fillCircle(centerX, centerY, radius * (1.0 - 0.6 * depth));
+        }
     }
 
     private function drawGlowingCircle(dc, centerX, centerY, radius, color) {
@@ -443,16 +588,12 @@ class RespiroView extends Ui.View {
     }
 
     private function requestBacklight() {
-        if (!_backlightAvailable) {
-            return;
-        }
-
         try {
             Attention.backlight(true);
         } catch (exception) {
-            // Some AMOLED devices limit prolonged backlight requests. Continue
-            // the session normally if the platform declines further requests.
-            _backlightAvailable = false;
+            // AMOLED devices refuse to keep the display on for more than about
+            // a minute at a time. The session continues, and the next periodic
+            // refresh tries again once the platform allows it.
         }
     }
 
@@ -519,7 +660,12 @@ class RespiroView extends Ui.View {
         _sessionText = Ui.loadResource(Rez.Strings.SessionShort);
         _unlimitedText = Ui.loadResource(Rez.Strings.SessionUnlimitedShort);
         _minutesShortText = Ui.loadResource(Rez.Strings.MinutesShort);
-        _menuHintText = Ui.loadResource(Rez.Strings.SessionMenuHint);
+        // Two-button watches such as Venu 4 have no DOWN key.
+        var hasDownButton = (Sys.getDeviceSettings().inputButtons
+            & Sys.BUTTON_INPUT_DOWN) != 0;
+        _menuHintText = Ui.loadResource(hasDownButton
+            ? Rez.Strings.SessionMenuHint
+            : Rez.Strings.SessionMenuHintTouch);
     }
 
     private function updatePhaseCues(elapsed) {

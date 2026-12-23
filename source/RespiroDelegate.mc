@@ -8,9 +8,27 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
         _view = view;
     }
 
-    // Sul Forerunner 245 il comportamento Select corrisponde al tasto START/ENTER.
+    // On touch watches Select is triggered by both START and a screen tap.
+    // Declining it lets onKey and onTap tell the two apart.
     function onSelect() {
-        _view.toggle();
+        return false;
+    }
+
+    function onKey(keyEvent) {
+        if (keyEvent.getKey() == Ui.KEY_ENTER) {
+            _view.toggle();
+            return true;
+        }
+
+        return false;
+    }
+
+    function onTap(clickEvent) {
+        // An accidental touch must not interrupt a running session.
+        if (!_view.isRunning()) {
+            _view.start();
+        }
+
         return true;
     }
 

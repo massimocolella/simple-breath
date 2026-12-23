@@ -1,7 +1,7 @@
 # Simple Breath (Respiro) for Garmin
 
 Simple Breath is a Connect IQ watch app that guides slow, paced breathing on
-compatible Garmin Forerunner watches. The app uses an animated circle: it
+compatible Garmin Forerunner and Venu 4 watches. The app uses an animated circle: it
 expands while you inhale and contracts while you exhale.
 
 The default rhythm is 5.5 seconds in and 5.5 seconds out. Phase durations,
@@ -17,11 +17,14 @@ keep count or watch a clock.
 ## Features
 
 - Separate, configurable inhale and exhale durations.
-- Smooth circle animation updated every 100 milliseconds.
+- Smooth circle animation updated every 100 milliseconds, or every 50
+  milliseconds on AMOLED displays.
 - Full-brightness circle while inhaling and the same color at 55% brightness
   while exhaling.
 - Subtle glow around the circle, rendered as a soft gradient on full-color
   displays and a sparse halo on eight-color displays.
+- Dedicated AMOLED rendering with a gradient circle, a wide halo, larger text,
+  and a progress ring for timed sessions.
 - Current phase (`INHALE` or `EXHALE`) shown at the top of the screen.
 - Remaining phase time shown inside the circle in tenths of a second.
 - Free sessions or automatic completion after 5, 10, 15, or 20 minutes.
@@ -53,8 +56,10 @@ keep count or watch a clock.
 2. Review the configured inhale, exhale, and session durations on the ready
    screen.
 3. To change the session duration, press **DOWN**, select `Unlimited`, 5, 10,
-   15, or 20 minutes, and press **START/ENTER** to confirm.
-4. Press the physical **START/ENTER** button to begin.
+   15, or 20 minutes, and press **START/ENTER** to confirm. On Venu 4, swipe
+   up instead and tap the duration.
+4. Press the physical **START/ENTER** button to begin. On touch watches you can
+   also tap the screen.
 5. Follow the circle:
    - breathe in while it grows at full brightness;
    - breathe out while it shrinks in a darker shade;
@@ -64,13 +69,15 @@ keep count or watch a clock.
    when it reaches its configured duration.
 
 Pressing **BACK** during a session also stops it and opens the Save/Discard
-menu. The menu must be answered explicitly before leaving the session.
+menu, as does swiping right on touch watches. Screen taps are ignored during a
+session, so an accidental touch does not stop it. The menu must be answered explicitly before leaving the session.
 
 ## Screen information
 
 While a session is running, the top line contains the current breathing phase
 and total elapsed exercise time. Timed sessions show elapsed and target time as
-`MM:SS/MM:SS`. The number inside the circle is the time left in the current
+`MM:SS/MM:SS`. On AMOLED displays the phase stays at the top, the time moves to
+the bottom, and a ring shows the progress of a timed session. The number inside the circle is the time left in the current
 inhale or exhale phase.
 
 The circle reaches its maximum size at the end of inhalation and its minimum
@@ -132,8 +139,9 @@ available in Garmin's [Activity Recording documentation][activity-recording].
 
 During an active session, the app periodically requests the backlight so the
 display remains easy to read. Brightness still follows the system setting on
-the watch. Some AMOLED devices can limit prolonged backlight requests; the app
-continues the breathing session normally if the platform declines one. Keeping
+the watch. AMOLED devices can refuse to keep the display on for more than about
+a minute; the session continues and the app asks again a few seconds later.
+While the display is dimmed, only a thin circle outline is drawn. Keeping
 the display active uses more battery than the normal timeout behavior.
 
 After the session stops or the app closes, the app stops requesting the
@@ -149,9 +157,10 @@ backlight and normal watch behavior resumes.
 | Forerunner 265 | 265, 265S |
 | Forerunner 745 | 745 |
 | Forerunner 945 | 945, 945 LTE |
+| Venu 4 | 41 mm, 45 mm |
 
 The interface scales automatically from the 208×208, eight-color Forerunner 55
-display to the 416×416 AMOLED Forerunner 265 display. Device-specific launcher
+display to the 454×454 AMOLED Venu 4 45 mm display. Device-specific launcher
 icons are included where Garmin requires a different native size.
 
 The minimum declared Connect IQ API version is 3.1.0.
@@ -225,6 +234,7 @@ monkey.jungle                 Connect IQ build configuration
 source/                       Monkey C application code
 resources/drawables/          Launcher icon
 resources-fr*/drawables/      Device-specific launcher icon sizes
+resources-venu4*/drawables/   Device-specific launcher icon sizes
 resources/settings/           Configurable properties and setting definitions
 resources/strings/            Default English strings
 resources-ita/strings/        Italian strings

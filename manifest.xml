@@ -7,7 +7,7 @@
         minSdkVersion="3.1.0"
         name="@Strings.AppName"
         type="watch-app"
-        version="1.7.0">
+        version="1.8.0">
         <iq:products>
             <iq:product id="fr55"/>
             <iq:product id="fr245"/>
@@ -21,6 +21,8 @@
             <iq:product id="fr745"/>
             <iq:product id="fr945"/>
             <iq:product id="fr945lte"/>
+            <iq:product id="venu441mm"/>
+            <iq:product id="venu445mm"/>
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="Fit"/>
