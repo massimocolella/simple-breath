@@ -207,8 +207,7 @@ class RespiroView extends Ui.View {
         stopRecordingForDecision();
 
         var menu = new Ui.Menu2({
-            :title => Rez.Strings.EndSessionTitle,
-            :focus => 0
+            :title => Rez.Strings.EndSessionTitle
         });
         menu.addItem(new Ui.MenuItem(
             Rez.Strings.SaveSession,

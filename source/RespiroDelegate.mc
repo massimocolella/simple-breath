@@ -51,8 +51,7 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
         }
 
         var menu = new Ui.Menu2({
-            :title => Rez.Strings.SessionDurationTitle,
-            :focus => focus
+            :title => Rez.Strings.SessionDurationTitle
         });
         menu.addItem(new Ui.MenuItem(
             Rez.Strings.SessionUnlimited,
@@ -84,6 +83,11 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
             20,
             null
         ));
+
+        // Focusing the first item explicitly scrolls the title off the screen.
+        if (focus > 0) {
+            menu.setFocus(focus);
+        }
 
         Ui.pushView(
             menu,
