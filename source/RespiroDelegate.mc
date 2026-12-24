@@ -84,8 +84,9 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
             null
         ));
 
-        // Focusing the first item explicitly scrolls the title off the screen.
-        if (focus > 0) {
+        // Focusing an item scrolls it to the top edge. Round AMOLED displays cut
+        // it off there together with the title, so their menu opens unscrolled.
+        if (focus > 0 && !DisplayProfile.IS_AMOLED) {
             menu.setFocus(focus);
         }
 
