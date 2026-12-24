@@ -43,7 +43,7 @@ class RespiroView extends Ui.View {
     private const AMOLED_MIN_HALO_REFERENCE = 12;
     private const AMOLED_MAX_HALO_REFERENCE = 22;
     private const AMOLED_HALO_STEPS = 10;
-    private const AMOLED_BODY_STEPS = 20;
+    private const AMOLED_BODY_STEPS = 28;
     private const AMOLED_CORE_BRIGHTNESS_PERCENT = 20;
     private const AMOLED_EXHALE_BRIGHTNESS_PERCENT = 68;
     private const AMOLED_GUIDE_BRIGHTNESS_PERCENT = 22;
@@ -397,7 +397,9 @@ class RespiroView extends Ui.View {
                 isInhaling,
                 phaseElapsed,
                 expansion,
-                [phaseName, remainingText, elapsedText]
+                phaseName,
+                remainingText,
+                elapsedText
             );
             return;
         }
@@ -426,12 +428,12 @@ class RespiroView extends Ui.View {
         );
     }
 
-    // labels: phase name, remaining seconds, session time.
     private function drawAmoledBreathingState(
-        dc, elapsed, isInhaling, phaseElapsed, expansion, labels
+        dc, elapsed, isInhaling, phaseElapsed, expansion,
+        phaseName, remainingText, elapsedText
     ) {
         if (isLowPowerDisplay()) {
-            drawLowPowerState(dc, expansion, labels[0]);
+            drawLowPowerState(dc, expansion, phaseName);
             return;
         }
 
@@ -465,7 +467,7 @@ class RespiroView extends Ui.View {
             dc.setPenWidth(1);
         }
 
-        drawCenteredText(dc, centerY, _numberFont, labels[1], Gfx.COLOR_WHITE);
+        drawCenteredText(dc, centerY, _numberFont, remainingText, Gfx.COLOR_WHITE);
 
         var textFade = 1.0;
         if (phaseElapsed < AMOLED_TEXT_FADE_MS) {
@@ -475,14 +477,14 @@ class RespiroView extends Ui.View {
             dc,
             scaleToDisplay(dc, 28),
             _titleFont,
-            labels[0],
+            phaseName,
             applyBrightness(Gfx.COLOR_WHITE, (30 + 70 * textFade).toNumber())
         );
         drawCenteredText(
             dc,
             scaleToDisplay(dc, 213),
             _smallFont,
-            labels[2],
+            elapsedText,
             Gfx.COLOR_LT_GRAY
         );
     }
@@ -616,33 +618,35 @@ class RespiroView extends Ui.View {
         for (var i = AMOLED_HALO_STEPS; i > 0; i--) {
             var fade = 1.0 - i.toFloat() / (AMOLED_HALO_STEPS + 1);
             dc.setColor(
-                applyBrightness(
-                    _circleColor,
-                    (level * 0.5 * fade * fade).toNumber()
-                ),
+                applyBrightness(_circleColor, level * 0.5 * fade * fade),
                 Gfx.COLOR_BLACK
             );
             dc.drawCircle(centerX, centerY, radius + haloStep * (i - 0.5));
         }
 
-        // Cubic falloff: rings of equal brightness steps, thinner at the rim.
+        // Each ring is brighter than the next inner one by the same ratio, not
+        // the same amount: equal steps would show as bands in the dark center.
+        var coreShare = AMOLED_CORE_BRIGHTNESS_PERCENT / 100.0;
+        var ratio = Math.pow(coreShare, 1.0 / (AMOLED_BODY_STEPS - 1));
+        var share = 1.0;
         var outerRadius = radius;
-        for (var j = AMOLED_BODY_STEPS; j > 0; j--) {
-            var brightness = AMOLED_CORE_BRIGHTNESS_PERCENT
-                + (100 - AMOLED_CORE_BRIGHTNESS_PERCENT) * (j - 1)
-                / (AMOLED_BODY_STEPS - 1);
+        for (var j = 1; j < AMOLED_BODY_STEPS; j++) {
             dc.setColor(
-                applyBrightness(_circleColor, brightness * level / 100),
+                applyBrightness(_circleColor, share * level),
                 Gfx.COLOR_BLACK
             );
 
-            if (j == 1) {
+            if (j == AMOLED_BODY_STEPS - 1) {
                 dc.fillCircle(centerX, centerY, outerRadius + 1);
                 break;
             }
 
-            var innerRadius = radius
-                * Math.pow((j - 1).toFloat() / AMOLED_BODY_STEPS, 1.0 / 3.0);
+            // Cubic falloff from the rim to the center.
+            share *= ratio;
+            var innerRadius = radius * Math.pow(
+                (share - coreShare) / (1.0 - coreShare),
+                1.0 / 3.0
+            );
             dc.setPenWidth((outerRadius - innerRadius).toNumber() + 2);
             dc.drawCircle(centerX, centerY, (outerRadius + innerRadius) / 2);
             outerRadius = innerRadius;
@@ -855,9 +859,9 @@ class RespiroView extends Ui.View {
     }
 
     private function applyBrightness(color, brightnessPercent) {
-        var red = ((color >> 16) & 0xff) * brightnessPercent / 100;
-        var green = ((color >> 8) & 0xff) * brightnessPercent / 100;
-        var blue = (color & 0xff) * brightnessPercent / 100;
+        var red = (((color >> 16) & 0xff) * brightnessPercent / 100).toNumber();
+        var green = (((color >> 8) & 0xff) * brightnessPercent / 100).toNumber();
+        var blue = ((color & 0xff) * brightnessPercent / 100).toNumber();
         return (red << 16) | (green << 8) | blue;
     }
 
