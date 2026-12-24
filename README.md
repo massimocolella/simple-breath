@@ -24,15 +24,15 @@ keep count or watch a clock.
 
 - Separate, configurable inhale and exhale durations.
 - Smooth circle animation updated every 100 milliseconds, or every 50
-  milliseconds on AMOLED displays.
-- Full-brightness circle while inhaling and the same color at 55% brightness
+  milliseconds on AMOLED displays, easing in and out of every breath.
+- Full-brightness circle while inhaling and a darker shade of the same color
   while exhaling.
 - Subtle glow around the circle, rendered as a soft gradient on full-color
   displays and a sparse halo on eight-color displays.
-- Dedicated AMOLED rendering with a gradient circle, a wide halo, larger text,
-  and a progress ring for timed sessions.
-- Current phase (`INHALE` or `EXHALE`) shown at the top of the screen.
-- Remaining phase time shown inside the circle in tenths of a second.
+- Dedicated AMOLED rendering with a luminous gradient circle, a halo that widens
+  with the breath, a light typeface, and a progress ring for timed sessions.
+- Current phase (`Inhale` or `Exhale`) shown at the top of the screen.
+- Remaining phase time shown inside the circle in whole seconds.
 - Free sessions or automatic completion after 5, 10, 15, or 20 minutes.
 - Session duration selectable directly on the watch and saved for the next run.
 - Session timer shown as `MM:SS`, or `H:MM:SS` after one hour. A timed session
@@ -81,14 +81,14 @@ session, so an accidental touch does not stop it. The menu must be answered expl
 
 While a session is running, the top line contains the current breathing phase
 and total elapsed exercise time. Timed sessions show elapsed and target time as
-`MM:SS/MM:SS`. On AMOLED displays the phase stays at the top, the time moves to
-the bottom, and a ring shows the progress of a timed session. The number inside the circle is the time left in the current
-inhale or exhale phase.
+`MM:SS / MM:SS`. On AMOLED displays the phase stays at the top, the time moves to
+the bottom, and a ring shows the progress of a timed session. The number inside
+the circle is the seconds left in the current inhale or exhale phase.
 
 The circle reaches its maximum size at the end of inhalation and its minimum
 size at the end of exhalation. Its solid radius is unchanged by the glow. Its
-brightness changes immediately at each phase boundary, and a new cycle starts
-automatically.
+brightness changes at each phase boundary, with a short fade on AMOLED displays,
+and a new cycle starts automatically.
 
 ## Settings
 
@@ -237,18 +237,22 @@ Garmin also documents this process in [Side Loading an App][side-loading].
 manifest.xml                  App metadata, devices, and permissions
 monkey.jungle                 Connect IQ build configuration
 source/                       Monkey C application code
+source-amoled/, source-mip/   Font selection for each display type
 resources/drawables/          Launcher icon
 resources-fr*/drawables/      Device-specific launcher icon sizes
 resources-venu4*/drawables/   Device-specific launcher icon sizes
+resources-*/fonts/            AMOLED bitmap fonts generated from Jost
 resources/settings/           Configurable properties and setting definitions
 resources/strings/            Default English strings
 resources-ita/strings/        Italian strings
+tools/                        Font generator and the Jost typeface
 store/                        Store listing copy and tested screenshots
 ```
 
 ## License
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
+The Jost typeface is licensed under the [SIL Open Font License 1.1](tools/Jost-OFL.txt).
 
 [activity-recording]: https://developer.garmin.com/connect-iq/core-topics/activity-recording/
 [connect-iq-sdk]: https://developer.garmin.com/connect-iq/sdk/

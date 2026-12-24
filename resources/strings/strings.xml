@@ -2,12 +2,9 @@
 <strings>
     <string id="AppName">Breath 2</string>
     <string id="ActivityName">Breathing</string>
-    <string id="AppTitle">BREATHE</string>
-    <string id="Ready">READY</string>
-    <string id="Inhale">INHALE</string>
-    <string id="Exhale">EXHALE</string>
-    <string id="InhaleShort">IN</string>
-    <string id="ExhaleShort">OUT</string>
+    <string id="Ready">Start</string>
+    <string id="Inhale">Inhale</string>
+    <string id="Exhale">Exhale</string>
     <string id="InhaleSecondsTitle">Inhale duration (seconds)</string>
     <string id="ExhaleSecondsTitle">Exhale duration (seconds)</string>
     <string id="DurationPrompt">Enter a value from 1 to 30 seconds</string>
@@ -35,12 +32,12 @@
     <string id="Session10Minutes">10 minutes</string>
     <string id="Session15Minutes">15 minutes</string>
     <string id="Session20Minutes">20 minutes</string>
-    <string id="SessionShort">SESSION</string>
-    <string id="SessionUnlimitedShort">FREE</string>
-    <string id="MinutesShort">MIN</string>
-    <string id="SessionMenuHint">DOWN: DURATION</string>
-    <string id="SessionMenuHintTouch">SWIPE UP: DURATION</string>
-    <string id="EndSessionTitle">END SESSION</string>
+    <string id="SessionUnlimitedShort">Open session</string>
+    <string id="MinutesShort">min</string>
+    <string id="SessionMenuHint">DOWN: duration</string>
+    <string id="SessionMenuHintTouch">Swipe up: duration</string>
+    <string id="EndSessionTitle">End session</string>
     <string id="SaveSession">Save</string>
     <string id="DiscardSession">Discard</string>
+    <string id="DecimalSeparator">.</string>
 </strings>

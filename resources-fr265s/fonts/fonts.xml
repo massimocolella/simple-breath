@@ -1,0 +1,5 @@
+<fonts>
+    <font id="Title" filename="title.fnt" antialias="true" />
+    <font id="Number" filename="number.fnt" antialias="true" />
+    <font id="Small" filename="small.fnt" antialias="true" />
+</fonts>

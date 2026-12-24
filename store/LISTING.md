@@ -43,8 +43,10 @@ The idea for Breath 2 came while reading James Nestor's book *Breath*.
   you have Simple Breath installed, you can remove it after installing Breath 2
   and choosing your settings again.
 - Added support for Venu 4 (41 mm and 45 mm).
-- New AMOLED look: gradient circle, soft halo, larger text, smoother animation,
-  and a progress ring for timed sessions.
+- New AMOLED look: luminous gradient circle, a halo that follows your breath, a
+  light typeface, and a progress ring for timed sessions.
+- Softer animation that slows down gently before each change of phase, and a
+  calmer countdown in whole seconds.
 - Screen taps no longer stop a running session by accident.
 
 ## Italiano
@@ -82,6 +84,8 @@ L'idea di Breath 2 è nata leggendo il libro *Breath* di James Nestor.
   Se hai già Simple Breath, puoi rimuoverla dopo aver installato Breath 2 e
   reimpostato le tue preferenze.
 - Supporto per Venu 4 (41 mm e 45 mm).
-- Nuova grafica AMOLED: cerchio sfumato, alone morbido, testi più grandi,
-  animazione più fluida e anello di avanzamento per le sessioni a tempo.
+- Nuova grafica AMOLED: cerchio luminoso sfumato, alone che segue il respiro,
+  caratteri sottili e anello di avanzamento per le sessioni a tempo.
+- Animazione più morbida, che rallenta dolcemente prima di ogni cambio di fase, e
+  conto alla rovescia più calmo, in secondi interi.
 - Un tocco accidentale sullo schermo non interrompe più la sessione.

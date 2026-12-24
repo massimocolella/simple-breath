@@ -1,1 +1,8 @@
 project.manifest = manifest.xml
+
+# AMOLED watches use the bundled fonts and the gradient rendering.
+base.sourcePath = source;source-mip
+fr265.sourcePath = source;source-amoled
+fr265s.sourcePath = source;source-amoled
+venu441mm.sourcePath = source;source-amoled
+venu445mm.sourcePath = source;source-amoled
