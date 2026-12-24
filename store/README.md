@@ -1,7 +1,7 @@
 # Store Submission Materials
 
-This directory contains the copy and screenshots prepared for the first Garmin
-Connect IQ Store submission.
+This directory contains the copy and screenshots prepared for the Breath 2
+submission to the Garmin Connect IQ Store.
 
 ## Files
 

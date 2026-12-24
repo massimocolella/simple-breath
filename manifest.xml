@@ -2,12 +2,12 @@
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
     <iq:application
         entry="RespiroApp"
-        id="0056ab2eab9b47a1b4a355cdddaf8d0a"
+        id="61d7362c4fe9488399cde405914f074b"
         launcherIcon="@Drawables.LauncherIcon"
         minSdkVersion="3.1.0"
         name="@Strings.AppName"
         type="watch-app"
-        version="1.8.0">
+        version="2.0.0">
         <iq:products>
             <iq:product id="fr55"/>
             <iq:product id="fr245"/>

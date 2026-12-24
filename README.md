@@ -1,12 +1,18 @@
-# Simple Breath (Respiro) for Garmin
+# Breath 2 for Garmin
 
-Simple Breath is a Connect IQ watch app that guides slow, paced breathing on
+Breath 2 is a Connect IQ watch app that guides slow, paced breathing on
 compatible Garmin Forerunner and Venu 4 watches. The app uses an animated circle: it
 expands while you inhale and contracts while you exhale.
 
 The default rhythm is 5.5 seconds in and 5.5 seconds out. Phase durations,
 session duration, circle color, vibration cues, and sound cues can be changed
 from the app settings.
+
+## Relationship to Simple Breath
+
+Breath 2 continues Simple Breath (up to version 1.8.0 in this repository) as a
+separate Connect IQ Store app with its own application ID. Installing it does
+not replace Simple Breath or carry over its settings.
 
 ## Inspiration
 
@@ -51,8 +57,7 @@ keep count or watch a clock.
 
 ## Using the app
 
-1. Open **Simple Breath** (or **Respiro** in Italian) from the activity/app list
-   on the watch.
+1. Open **Breath 2** from the activity/app list on the watch.
 2. Review the configured inhale, exhale, and session durations on the ready
    screen.
 3. To change the session duration, press **DOWN**, select `Unlimited`, 5, 10,
@@ -191,7 +196,7 @@ monkeyc \
   -f monkey.jungle \
   -d fr245 \
   -y /path/to/developer-key.der \
-  -o bin/Respiro-fr245.prg
+  -o bin/Breath2-fr245.prg
 ```
 
 Replace `fr245` with another product ID from `manifest.xml` to build for a
@@ -204,7 +209,7 @@ monkeyc \
   -e \
   -f monkey.jungle \
   -y /path/to/developer-key.der \
-  -o bin/SimpleBreath.iq
+  -o bin/Breath2.iq
 ```
 
 Keep the developer key safe: the same key is required to publish future

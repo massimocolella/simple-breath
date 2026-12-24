@@ -2,7 +2,7 @@
 
 ## General
 
-- **App name:** Simple Breath
+- **App name:** Breath 2
 - **App type:** Watch App
 - **Category:** Health & Fitness
 - **Price:** Free
@@ -17,7 +17,7 @@ A simple, configurable breathing guide with visual, vibration, and sound cues.
 
 ### Description
 
-Simple Breath guides slow, regular breathing directly on your Garmin watch. A
+Breath 2 guides slow, regular breathing directly on your Garmin watch. A
 softly glowing circle expands while you inhale and contracts while you exhale,
 with a clear brightness change at every phase transition.
 
@@ -35,10 +35,13 @@ Sessions are saved as standard Garmin FIT activities with duration and
 available heart-rate data, ready to sync with Garmin Connect. The app supports
 English and Italian and does not require location or network access.
 
-The idea for Simple Breath came while reading James Nestor's book *Breath*.
+The idea for Breath 2 came while reading James Nestor's book *Breath*.
 
-### What's new in 1.8.0
+### What's new in 2.0.0
 
+- Breath 2 is the new version of Simple Breath, published as a separate app. If
+  you have Simple Breath installed, you can remove it after installing Breath 2
+  and choosing your settings again.
 - Added support for Venu 4 (41 mm and 45 mm).
 - New AMOLED look: gradient circle, soft halo, larger text, smoother animation,
   and a progress ring for timed sessions.
@@ -52,7 +55,7 @@ Una guida alla respirazione configurabile con segnali visivi, vibrazione e bip.
 
 ### Descrizione
 
-Simple Breath guida una respirazione lenta e regolare direttamente sul tuo
+Breath 2 guida una respirazione lenta e regolare direttamente sul tuo
 Garmin. Un cerchio con un delicato effetto luminoso si espande durante
 l'inspirazione e si contrae durante l'espirazione, con un chiaro cambio di
 luminosità a ogni passaggio di fase.
@@ -71,10 +74,13 @@ Le sessioni vengono salvate come normali attività Garmin FIT con durata e dati
 cardiaci disponibili, pronte per la sincronizzazione con Garmin Connect. L'app
 supporta italiano e inglese e non richiede posizione o accesso alla rete.
 
-L'idea di Simple Breath è nata leggendo il libro *Breath* di James Nestor.
+L'idea di Breath 2 è nata leggendo il libro *Breath* di James Nestor.
 
-### Novità nella versione 1.8.0
+### Novità nella versione 2.0.0
 
+- Breath 2 è la nuova versione di Simple Breath, pubblicata come app separata.
+  Se hai già Simple Breath, puoi rimuoverla dopo aver installato Breath 2 e
+  reimpostato le tue preferenze.
 - Supporto per Venu 4 (41 mm e 45 mm).
 - Nuova grafica AMOLED: cerchio sfumato, alone morbido, testi più grandi,
   animazione più fluida e anello di avanzamento per le sessioni a tempo.
