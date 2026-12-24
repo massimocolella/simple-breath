@@ -51,8 +51,7 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
         }
 
         var menu = new Ui.Menu2({
-            :title => Rez.Strings.SessionDurationTitle,
-            :focus => focus
+            :title => Rez.Strings.SessionDurationTitle
         });
         menu.addItem(new Ui.MenuItem(
             Rez.Strings.SessionUnlimited,
@@ -84,6 +83,12 @@ class RespiroDelegate extends Ui.BehaviorDelegate {
             20,
             null
         ));
+
+        // Focusing an item scrolls it to the top edge. Round AMOLED displays cut
+        // it off there together with the title, so their menu opens unscrolled.
+        if (focus > 0 && !DisplayProfile.IS_AMOLED) {
+            menu.setFocus(focus);
+        }
 
         Ui.pushView(
             menu,

@@ -9,6 +9,6 @@
     <circle cx="370" cy="360" r="210" fill="none" stroke="#FFFFFF" stroke-width="28" />
     <circle cx="370" cy="360" r="100" fill="#00AAFF" />
     <circle cx="370" cy="360" r="32" fill="#FFFFFF" />
-    <text x="690" y="330" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="600">Simple Breath</text>
+    <text x="690" y="330" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="600">Breath 2</text>
     <text x="695" y="410" fill="#BFEAFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="38">Breathe at your rhythm.</text>
 </svg>

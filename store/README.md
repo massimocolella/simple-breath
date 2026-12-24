@@ -1,7 +1,7 @@
 # Store Submission Materials
 
-This directory contains the copy and screenshots prepared for the first Garmin
-Connect IQ Store submission.
+This directory contains the copy and screenshots prepared for the Breath 2
+submission to the Garmin Connect IQ Store.
 
 ## Files
 
@@ -23,8 +23,8 @@ from version control.
 - Export a signed `.iq` package with all products from `manifest.xml`.
 - Upload the package and wait for Garmin's binary validation.
 - Add the English and Italian listing copy from `LISTING.md`.
-- Upload the Forerunner 265 screenshots; retain the Forerunner 55 captures as
-  evidence that the compact layout was tested.
+- Upload Venu 4 screenshots captured from the submitted build. The Forerunner captures show the design used
+  before Breath 2 and are kept for reference only.
 - Confirm the free price, Health & Fitness category, support contact, source
   URL, and privacy-policy URL.
 - Preview the listing and submit it for Garmin review.
